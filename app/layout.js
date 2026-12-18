@@ -1,11 +1,11 @@
 import './globals.css'
 
-export const metadata = { title: 'Para Cauani, com amor' }
-export const viewport = { themeColor: '#f8ccda' }
+export const metadata = { title: 'Work in progress' }
+export const viewport = { themeColor: '#f4f1ff' }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt-BR">
+    <html lang="en">
       <body>{children}</body>
     </html>
   )

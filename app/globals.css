@@ -9,51 +9,33 @@ body {
   margin: 0;
   padding: clamp(1rem, 5vw, 3rem);
   place-items: center;
-  background: radial-gradient(ellipse at 50% 25%, #ffe8ef, #f6bed0);
-  color: #542a3a;
-  font-family: Georgia, 'Times New Roman', serif;
+  background: radial-gradient(ellipse at 50% 20%, #fff, #f4f1ff 60%, #e7dfff);
+  color: #25194a;
+  font-family: system-ui, sans-serif;
 }
 
-.carta {
-  width: min(100%, 40rem);
-  padding: clamp(1.75rem, 7vw, 4.5rem);
+.placeholder {
+  width: min(100%, 46rem);
+  padding: clamp(2rem, 7vw, 5rem) clamp(1rem, 5vw, 3rem);
   text-align: center;
-  background: #fff9f6;
+  background: #ffffffcf;
   border: 1px solid #fff;
   border-radius: 1.5rem;
-  box-shadow: 0 1.25rem 3.5rem #8c375526;
-}
-
-.coracao {
-  display: grid;
-  width: 3rem;
-  height: 3rem;
-  margin: 0 auto 1rem;
-  place-items: center;
-  border-radius: 50%;
-  background: #f9dce6;
-  color: #9b3357;
-  font-size: 1.3rem;
+  box-shadow: 0 1rem 3rem #3c277814;
 }
 
 h1 {
-  margin: 0 0 1.75rem;
-  color: #822c4b;
-  font-size: clamp(2.5rem, 8vw, 4rem);
-  font-weight: normal;
-  line-height: 1.08;
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
 }
 
 p {
-  margin: 0 auto 1rem;
-  max-width: 34ch;
-  font-size: clamp(1.05rem, 2.5vw, 1.2rem);
-  line-height: 1.65;
-}
-
-.despedida {
-  margin: 1.75rem auto 0;
-  color: #822c4b;
-  font-size: 1.5rem;
-  font-style: italic;
+  margin: 1.25rem 0 0;
+  color: #594a74;
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: balance;
 }
