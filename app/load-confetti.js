@@ -1,25 +1,44 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Confetti from 'react-confetti'
 
 export default function LoadConfetti() {
+  const [Confetti, setConfetti] = useState(null)
   const [size, setSize] = useState(null)
   const [finished, setFinished] = useState(false)
 
   useEffect(() => {
-    if (finished || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (finished) return
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (reducedMotion.matches) return
+
+    let cancelled = false
 
     function updateSize() {
       setSize({ width: window.innerWidth, height: window.innerHeight })
     }
 
-    updateSize()
-    window.addEventListener('resize', updateSize)
-    return () => window.removeEventListener('resize', updateSize)
+    import('react-confetti').then(
+      ({ default: ConfettiComponent }) => {
+        if (cancelled || reducedMotion.matches) return
+
+        updateSize()
+        setConfetti(() => ConfettiComponent)
+        window.addEventListener('resize', updateSize)
+      },
+      () => {
+        // The homepage can still render if the animation fails to load.
+      },
+    )
+
+    return () => {
+      cancelled = true
+      window.removeEventListener('resize', updateSize)
+    }
   }, [finished])
 
-  if (!size || finished) return null
+  if (!Confetti || !size || finished) return null
 
   return (
     <Confetti
