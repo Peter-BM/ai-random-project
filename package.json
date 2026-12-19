@@ -7,7 +7,12 @@
     "start": "next start",
     "lint": "eslint .",
     "format": "prettier . --write",
-    "format:check": "prettier . --check"
+    "format:check": "prettier . --check",
+    "prepare": "node .husky/install.mjs"
+  },
+  "lint-staged": {
+    "*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}": "eslint --no-warn-ignored",
+    "*": "prettier --check --ignore-unknown"
   },
   "dependencies": {
     "next": "16.2.12",
@@ -19,6 +24,8 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.2.12",
     "eslint-config-prettier": "10.2.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.2",
     "prettier": "3.10.3"
   }
 }
