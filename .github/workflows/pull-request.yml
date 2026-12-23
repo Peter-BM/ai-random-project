@@ -32,3 +32,25 @@ jobs:
       - name: Check formatting with Prettier
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run format:check
+
+  vitest:
+    name: Vitest
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: '0'
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Vitest
+        run: npm test
