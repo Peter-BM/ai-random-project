@@ -2,11 +2,35 @@
 
 this project is entirely written by AI
 
+## Local database
+
+Start PostgreSQL 19.0 with Docker Desktop running. Docker Compose loads the
+shared local development settings from `.env.development`.
+
+```sh
+docker compose --env-file .env.development up -d --wait
+```
+
+Connect to `127.0.0.1:5433` with the database name, username, and password from
+`.env.development`. Set `POSTGRES_PORT` in your shell to use another host port.
+PostgreSQL uses the credentials when it first initializes the data volume. Data
+persists when the container stops or is recreated.
+
 ## Tests
 
-Run `npm test` to build the app and run the Vitest smoke tests against a local
-production server. The tests verify that `/` returns HTTP 200 with the home page
-message and that an unknown URL returns HTTP 404.
+Start PostgreSQL with the command above, then run `npm test`. The command builds
+the app and runs Vitest, which loads `.env.development`, starts a local Next.js
+production server, and sends real HTTP requests. The status test verifies the
+response against PostgreSQL.
+
+## Database status API
+
+`GET /api/v1/status` returns HTTP 200 with `status: "ok"` and a `database` object
+containing `maxConnections`, `openConnections`, `version`, and `dateTime`.
+`openConnections` counts client connections across the PostgreSQL instance,
+including idle connections. `dateTime` is the database's current time in UTC
+ISO 8601 format. If the database check fails, the route returns HTTP 503 with
+`status: "unavailable"`.
 
 ## Pre-commit checks
 
