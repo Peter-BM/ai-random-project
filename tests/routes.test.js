@@ -1,6 +1,9 @@
 import { spawn } from 'node:child_process'
 import { createRequire } from 'node:module'
+import { loadEnvFile } from 'node:process'
+import { Client } from 'pg'
 import { afterAll, beforeAll, expect, test } from 'vitest'
+import { postgresConfig } from '../lib/postgres.js'
 
 const require = createRequire(import.meta.url)
 let server
@@ -8,6 +11,8 @@ let serverClosed
 let baseUrl
 
 beforeAll(async () => {
+  loadEnvFile('.env.development')
+
   server = spawn(
     process.execPath,
     [
@@ -37,6 +42,50 @@ beforeAll(async () => {
       if (url) resolve(url[1])
     })
   })
+}, 15_000)
+
+test('the status route reports live PostgreSQL health', async () => {
+  const client = new Client(postgresConfig())
+
+  try {
+    await client.connect()
+    const {
+      rows: [before],
+    } = await client.query(`
+      SELECT setting::integer AS "maxConnections", clock_timestamp() AS "dateTime"
+      FROM pg_settings WHERE name = 'max_connections'
+    `)
+    const { rows: versions } = await client.query('SHOW server_version')
+
+    const response = await fetch(`${baseUrl}/api/v1/status`, {
+      redirect: 'manual',
+      signal: AbortSignal.timeout(10_000),
+    })
+
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('no-store')
+    const { status, database } = await response.json()
+
+    const {
+      rows: [after],
+    } = await client.query('SELECT clock_timestamp() AS "dateTime"')
+
+    expect(status).toBe('ok')
+    expect(database.maxConnections).toBe(before.maxConnections)
+    expect(database.version).toBe(versions[0].server_version)
+    expect(Number.isInteger(database.openConnections)).toBe(true)
+    expect(database.openConnections).toBeGreaterThanOrEqual(2)
+    expect(database.openConnections).toBeLessThanOrEqual(
+      database.maxConnections,
+    )
+    expect(new Date(database.dateTime).toISOString()).toBe(database.dateTime)
+    expect(Date.parse(database.dateTime)).toBeGreaterThanOrEqual(
+      +before.dateTime,
+    )
+    expect(Date.parse(database.dateTime)).toBeLessThanOrEqual(+after.dateTime)
+  } finally {
+    await client.end()
+  }
 }, 15_000)
 
 afterAll(async () => {
