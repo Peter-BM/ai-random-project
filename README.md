@@ -2,6 +2,20 @@
 
 this project is entirely written by AI
 
+## Node.js
+
+GitHub Actions reads the Node.js version from `package.json`. For local
+development, run `nvm install` and `nvm use` from the project root to select
+the version in `.nvmrc`.
+
+With NVM for Windows 1.x, run these commands in PowerShell from the project root.
+
+```powershell
+$projectNodeVersion = (Get-Content -Raw .nvmrc).Trim()
+nvm install $projectNodeVersion
+nvm use $projectNodeVersion
+```
+
 ## Local database
 
 Start PostgreSQL 19.0 with Docker Desktop running. Docker Compose loads the
